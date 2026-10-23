@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zametki</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="sidebar">
+            <button class="sidebar__icon" id="iconHide" title="Скрыть меню">☰</button>
+            <button class="sidebar__icon" title="Настройки">⚙</button>
+        </div>
+
+        <div class="navbar">
+            <div class="navbar__header">
+                <span>Сортировка</span>
+                <input id="search" type="text" placeholder="Поиск заметок">
+            </div>
+            <div class="navbar__scroll" id="navbar"></div>
+        </div>
+
+        <div class="main">
+            <div class="navigation">
+                <button>left</button>
+                <button>right</button>
+            </div>
+            <div class="tools">tools</div>
+            <div class="content">content</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

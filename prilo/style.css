@@ -1,0 +1,158 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Roboto", Arial, sans-serif;
+    font-size: 14px;
+}
+
+.app {
+    display: grid; /*разделяет страницу на строки и колонки*/
+    grid-template-columns: 50px 300px auto;
+    height: 100vh;
+    transition: grid-template-columns 0.3s ease-in-out;
+}
+
+.app_navbar-hidden {
+    grid-template-columns: 50px 0px auto;
+}
+
+.sidebar {
+    background: #6845b8;
+    display: flex; /*Позволяет удобно располагать элементы*/
+    flex-direction: column; /*Располагает элементы вертикально*/
+    justify-content: space-between; /*Распределяет элементы с расстоянием между ними*/
+    align-items: center; /*Выравнивает элементы по центру поперечной оси*/
+    padding: 20px 0;
+}
+
+.sidebar__icon {
+    width: 30px;
+    height: 30px;
+    background: #40277a;
+    border: 0;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.navbar {
+    min-width: 0;
+    overflow: hidden;
+    background: #e6e6ec;
+    border-right: 1px solid #bfc3c9;
+}
+
+.navbar__header {
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    border-bottom: 1px solid #bfc3c9;
+    white-space: nowrap;
+}
+
+.navbar__header input {
+    width: 115px;
+    height: 36px;
+    padding: 5px 7px; /*Убирает внутренние отступы*/
+    border: 1px solid #b5b9c2;
+    background: #f3f4f6;
+    font-size: 11px; /*Размер текста*/
+}
+
+.navbar__scroll {
+    height: calc(100vh - 62px);
+    overflow-y: auto;
+}
+
+.navbar__month-note {
+    display: flex;
+    height: 86px;
+    overflow: hidden;
+    border-bottom: 1px solid #bfc3c9;
+    cursor: pointer;
+}
+
+.navbar__month-note:hover {
+    background: #d7d7df;
+}
+
+.navbar__month-note_active {
+    background: #c8c8d6;
+}
+
+.navbar__month-note-date {
+    width: 66px;
+    flex-shrink: 0;
+    text-align: center;
+    padding: 14px 3px;
+    border-right: 1px solid #bfc3c9;
+}
+
+.navbar__month-note-num {
+    font-size: 23px;
+}
+
+.navbar__month-note-day {
+    font-size: 12px;
+}
+
+.navbar__month-note-full {
+    margin-top: 4px;  /*Убирает внешние отступы*/
+    font-size: 10px;
+}
+
+.navbar__month-note-description {
+    min-width: 0;
+    flex: 1;
+    padding: 12px 8px;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+.navbar__month-note-description div {
+    margin-bottom: 4px;
+    overflow: hidden;/*Скрывает содержимое, выходящее за границы*/
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.main {
+    min-width: 0;
+    background: white;
+}
+
+.navigation {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    border-bottom: 1px solid #bfc3c9;
+}
+
+.navigation button {
+    padding: 4px;
+    background: white;
+    border: 1px solid #bfc3c9;
+    border-radius: 4px;
+    cursor: pointer; /*Показывает курсор при наведении*/
+}
+
+.tools {
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #bfc3c9;
+}
+
+.content {
+    padding-top: 12px;
+}
