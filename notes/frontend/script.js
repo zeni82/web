@@ -1,15 +1,19 @@
+// Редактор, автосохранение и запросы к серверу
 import { Editor } from '@tiptap/core'
 import StarterKit from '@tiptap/starter-kit'
 import debounce from 'lodash/debounce.js'
 import { getNotes, createNote, deleteNote, updateNote } from './db.js'
 
+// Отложенное сохранение каждой заметки
 const saveNotes = {}
 
+// Подключение Tiptap к странице
 const editor = new Editor({
     element: document.querySelector('#editor'),
     extensions: [StarterKit],
     content: '',
 
+    // Автосохранение после правки текста
     onUpdate: () => {
         const note = currentNote
         if (!note || !note.id) return
@@ -20,6 +24,7 @@ const editor = new Editor({
     }
 })
 
+// Действия кнопок форматирования
 const buttons = document.querySelectorAll('[data-tiptap-button]')
 buttons.forEach((button) => {
     button.addEventListener('click', () => {
@@ -62,6 +67,7 @@ buttons.forEach((button) => {
     })
 })
 
+// Подсветка текущего форматирования
 function updateActiveButtons() {
     const map = {
         bold: () => editor.isActive('bold'),
@@ -87,9 +93,11 @@ function updateActiveButtons() {
     })
 }
 
+// Обновление подсветки при смене выделения или текста
 editor.on('selectionUpdate', updateActiveButtons)
 editor.on('update', updateActiveButtons)
 
+// Элементы страницы для работы с заметками
 const iconHide = document.getElementById('hide')
 const main = document.getElementById('main')
 const createBtn = document.getElementById('newNote')
@@ -102,22 +110,26 @@ const date = new Date().toISOString().slice(0, 10)
 const NOTES_KEY = 'notes'
 
 
+// Сворачивание списка заметок
 iconHide.addEventListener('click', () => {
     main.classList.toggle('main_navbar-hidden')
     iconHide.classList.toggle('rotated')
 })
 
+// Открытие пустой формы
 createBtn.addEventListener('click', () => {
     title.value = ''
     desc.value = ''
     modal.style.display = 'flex'
 })
 
+// Закрытие формы
 closeBtn.addEventListener('click', (e) => {
     e.preventDefault()
     modal.style.display = 'none'
 })
 
+// Создание заметки через сервер
 saveBtn.addEventListener('click', async (e) => {
     e.preventDefault()
     const note = {
@@ -152,8 +164,10 @@ saveBtn.addEventListener('click', async (e) => {
 })
 
 
+// Загрузка заметок при открытии страницы
 const notes = await initDB()
 
+// Сокращения дней недели
 const days = [
     'вск',
     'пн',
@@ -164,6 +178,7 @@ const days = [
     'сб'
 ]
 
+// Карточка с датой и названием
 function getNoteHTML(obj) {
     const mainEl = document.createElement('div')
     mainEl.classList.add('navbar__content-note')
@@ -204,11 +219,13 @@ function getNoteHTML(obj) {
     return mainEl
 }
 
+// Выбор первой заметки
 let currentNote = notes[0] || null
 if (currentNote) {
     editor.commands.setContent(currentNote.description)
 }
 
+// Начальная загрузка с обработкой ошибки
 async function initDB() {
     try {
         return await getNotes()
@@ -218,6 +235,7 @@ async function initDB() {
     }
 }
 
+// Состояние списка, поиска и удаления
 const navbarEl = document.getElementById('navbar')
 const search = document.getElementById('search')
 search.addEventListener('input', searchNotes)
@@ -226,6 +244,7 @@ let searchVersion = 0
 const trashBtn = document.getElementById('deleteNote')
 let deleting = false
 
+// Удаление заметки после подтверждения
 trashBtn.addEventListener('click', async () => {
     const note = currentNote
     if (!note || deleting || !confirm('Удалить заметку?')) return
@@ -252,10 +271,12 @@ trashBtn.addEventListener('click', async () => {
     }
 })
 
+// Поиск по названию через сервер
 async function searchNotes() {
     const version = ++searchVersion
     try {
         const rows = await getNotes(search.value.trim())
+        // Пропускаем ответ на предыдущий запрос
         if (version !== searchVersion) return
         visibleNotes = rows.map(row => {
             const note = notes.find(item => item.id === row.id)
@@ -270,6 +291,7 @@ async function searchNotes() {
     }
 }
 
+// Список заметок и выбор карточки
 function renderNavbar() {
     trashBtn.disabled = !currentNote || deleting
     navbarEl.innerHTML = ''

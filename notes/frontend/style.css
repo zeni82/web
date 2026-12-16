@@ -3,6 +3,7 @@
     padding: 0;
 }
 
+/* Сетка из боковой полосы, списка и редактора */
 .main {
     display: grid;
     grid-template-columns: 75px 425px auto;
@@ -11,10 +12,12 @@
     transition: 0.2s ease;
 }
 
+/* Сетка при свёрнутом списке */
 .main_navbar-hidden {
     grid-template-columns: 75px 0 auto;
 }
 
+/* Боковая полоса и её значки */
 .sidebar {
     background: linear-gradient(#755caf, #3f3186);
     display: flex;
@@ -47,13 +50,14 @@
     border-radius: 4px;
 }
 
+/* Панель заметок */
 .navbar {
     display: grid;
     grid-template-rows: 75px calc(100vh - 75px);
     overflow: hidden;
 }
 
-/*сделать центринг*/
+/* Верхняя строка списка заметок */
 .navbar__controlpanel {
     display: flex;
     align-items: center;
@@ -78,16 +82,18 @@
     border-radius: 4px;
 }
 
+/* Прокручиваемая область списка */
 .navbar__content {
     overflow-y: auto;
     background: #e1e1e1;
 }
 
-/*убирает скроллбар*/
+/* Скрытие полосы прокрутки */
 .navbar__content::-webkit-scrollbar {
     display: none;
 }
 
+/* Поле поиска */
 .navbar__controlpanel-input {
     box-sizing: border-box;
     flex: 1;
@@ -110,6 +116,7 @@
     border-bottom: 2px solid #d3d3d3;
 }
 
+/* Внешний вид карточек */
 .navbar__content-note {
     display: grid;
     grid-template-columns: 1fr 5fr;
@@ -124,11 +131,13 @@
     transition: 0.2s ease
 }
 
+/* Подсветка выбранной карточки */
 .active-note {
     border-left: 5px solid #856cc3;
     background-color: white;
 }
 
+/* Шрифт даты и заголовка карточки */
 .navbar__content-note-date,
 .navbar__content-note-textpiece b {
     font-family: "Roboto", Arial, sans-serif;
@@ -171,11 +180,13 @@
     line-height: 18px;
 }
 
+/* Область редактора */
 .editor {
     display: grid;
     grid-template-rows: 75px 41px calc(100vh - 116px);
 }
 
+/* Верхняя строка редактора */
 .editor__top {
     display: flex;
     justify-content: space-between;
@@ -201,6 +212,7 @@
     cursor: default;
 }
 
+/* Общие стили кнопок */
 button {
     background: none;
     color: inherit;
@@ -216,6 +228,7 @@ button:hover {
 }
 
 
+/* Кнопка удаления */
 .trash-can {
     box-sizing: border-box;
     height: 30px;
@@ -236,6 +249,7 @@ button:hover {
     outline-offset: 2px;
 }
 
+/* Панель форматирования */
 .editor__tools {
     display: flex;
     justify-content: center;
@@ -263,6 +277,7 @@ button:hover {
     color: #fff;
 }
 
+/* Оформление текста в Tiptap */
 .tiptap {
     padding: 0.75rem 1rem;
     border: 1px solid #d1d5db;
@@ -306,6 +321,7 @@ button:hover {
     padding: 0;
 }
 
+/* Контейнер редактора */
 .editor__content {
     font-family: "Roboto", Arial, sans-serif;
     padding: 50px 400px 100px 100px;
@@ -313,6 +329,7 @@ button:hover {
 }
 
 
+/* Стили даты и отдельных полей редактора */
 .editor_content-date {
     color: #9c9c9c;
     font-size: 15px;
@@ -350,6 +367,7 @@ button:hover {
     outline: none;
 }
 
+/* Затемнение под окном создания */
 .shadow {
     position: fixed;
     background: rgba(0, 0, 0, 0.75);
@@ -363,6 +381,7 @@ button:hover {
     justify-content: center;
 }
 
+/* Форма новой заметки */
 .form-create {
     width: 500px;
     height: fit-content;

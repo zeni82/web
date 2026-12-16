@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Стили страницы и шрифт -->
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,43 +11,28 @@
     <title>Zametki</title>
 </head>
 <body>
+    <!-- Основная область приложения -->
     <div class="main" id="main">
+        <!-- Кнопка сворачивания и значок настроек -->
         <div class="sidebar">
             <button class="sidebar__icon" id="hide" type="button" aria-label="Свернуть или раскрыть список заметок" title="Свернуть или раскрыть список заметок">☰</button>
             <span class="sidebar__icon" title="Настройки" aria-hidden="true">⚙</span>
         </div>
+        <!-- Панель списка заметок -->
         <div class="navbar">
+            <!-- Поиск и создание заметки -->
             <div class="navbar__controlpanel">
                 <div>Сортировка</div>
                 <input class="navbar__controlpanel-input" id="search" type="text" placeholder="Поиск заметок" aria-label="Поиск заметок по названию">
                 <button class="create-btn" id="newNote" type="button" title="Новая заметка" aria-label="Новая заметка">+</button>
             </div>
+            <!-- Сюда JavaScript добавляет карточки -->
             <div class="navbar__content" id="navbar">
-                <!-- <div class="navbar__content-note active-note">
-                    <div class="navbar__content-note-date">
-                        <div class="num">18</div>
-                        <div class="word">пон</div>
-                    </div>
-                    <div class="navbar__content-note-textpiece">
-                        <b>Lorem ipsum</b>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                    </div>
-                </div>
-                <div class="navbar__content-note">
-                    <div class="navbar__content-note-date">
-                        <div class="num">18</div>
-                        <div class="word">пон</div>
-                        <div class="fullDate" id="full-date">пон</div>
-                    </div>
-                    <div class="navbar__content-note-textpiece">
-                        <b class="navbar__content-note-textpiece-title">Lorem ipsum</b>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                    </div>
-                </div>
-                 -->
             </div>
         </div>
+        <!-- Область открытой заметки -->
         <div class="editor">
+            <!-- Стрелки и кнопка удаления -->
             <div class="editor__top">
                 <div class="editor__top-switch">
                     <button id="back-btn" type="button" disabled>←</button>
@@ -54,6 +40,7 @@
                 </div>
                 <button class="trash-can" id="deleteNote" type="button" aria-label="Удалить заметку" title="Удалить заметку" disabled>Удалить</button>
             </div>
+            <!-- Кнопки форматирования текста -->
             <div class="editor__tools">
                 <button data-tiptap-button="bold">Bold</button>
                 <button data-tiptap-button="italic">Italic</button>
@@ -66,12 +53,14 @@
                 <button data-tiptap-button="blockquote">Blockquote</button>
                 <button data-tiptap-button="codeBlock">Code Block</button>
             </div>
+            <!-- Место для редактора Tiptap -->
             <div class="editor__content" id="editor">
                 <!-- <textarea class="editor_content-title" placeholder="Название" name="editable-title" id="123"></textarea> -->
                 <!-- <textarea class="editor_content-text" placeholder="Напишите что-нибудь..." name="editable" id="1234"></textarea> -->
             </div>
         </div>
     </div>
+    <!-- Окно создания заметки -->
     <div class="shadow" id="shadow">
         <form class="form-create">
             <input class="form-create__title" id="form-create__title" type="text" placeholder="Название заметки">
@@ -80,6 +69,7 @@
             <button class="form-create__close__btn" id="close-btn">x</button>
         </form>
     </div>
+    <!-- Подключение логики страницы -->
     <script type="module" src="./script.js"></script>
 </body>
 </html>
