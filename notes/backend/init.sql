@@ -1,16 +1,14 @@
--- Создание базы данных
 CREATE DATABASE notes;
 
--- Таблица заметок и типы полей
 CREATE TABLE notes(
     id SERIAL PRIMARY KEY,
     title VARCHAR(50) NOT NULL,
     description JSONB,
     date DATE NOT NULL,
     creation_date DATE DEFAULT now()
-)
+);
 
--- Пример заметки с форматированием Tiptap
+-- тестовая заметка с жирным текстом
 INSERT INTO notes (id, title, description, date) VALUES (DEFAULT, 'test1', '{
     "type": "doc",
     "content": [
@@ -33,4 +31,4 @@ INSERT INTO notes (id, title, description, date) VALUES (DEFAULT, 'test1', '{
             ]
         }
     ]
-}', '2026-11-09')
+}', '2026-11-09');

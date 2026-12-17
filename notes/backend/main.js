@@ -1,28 +1,32 @@
-// HTTP-сервер и запросы к базе
 import { createServer } from 'node:http';
 import { getNotes, createNote, updateNote, deleteNote } from './db.js';
 
-// Адрес и порт сервера
 const PORT = 3000;
 const HOST = '127.0.0.1';
 
 const server = createServer(async (req, res) => {
-    // Разрешаем странице отправлять запросы на сервер
+    // разрешаем запросы со страницы на другом порту
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
-    
-    // Сохранение изменений в заметке
+
     if (req.method === 'PUT' && req.url.startsWith('/notes/')) {
-    const id = Number(req.url.split('/')[2])
-    const buffers = []
-    for await (const chunk of req) buffers.push(chunk)
-    const { description } = JSON.parse(Buffer.concat(buffers).toString())
-    await updateNote(id, description)
-    res.end(JSON.stringify({ status: true }))
-    return
+        try {
+            const id = Number(req.url.split('/')[2]);
+            const buffers = [];
+            for await (const chunk of req) buffers.push(chunk);
+            const { description } = JSON.parse(Buffer.concat(buffers).toString());
+            await updateNote(id, description);
+            res.end(JSON.stringify({ status: true }));
+        } catch (error) {
+            const invalidJson = error instanceof SyntaxError;
+            if (!invalidJson) console.error(error);
+            res.writeHead(invalidJson ? 400 : 500, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ status: false, error: invalidJson ? 'Invalid JSON' : 'Internal Server Error' }));
+        }
+        return;
     }
 
-    // Удаление заметки по номеру из адреса
+    // берём id из адреса и проверяем предел INT
     const deletePath = /^\/notes\/([1-9]\d*)$/.exec(req.url);
     if (req.method === 'DELETE' && deletePath && Number(deletePath[1]) <= 2147483647) {
         try {
@@ -37,29 +41,29 @@ const server = createServer(async (req, res) => {
         return;
     }
 
-    // Ответ на предварительный запрос браузера
+    // браузер заранее спрашивает, можно ли отправить запрос
     if (req.method === 'OPTIONS') {
         res.writeHead(204);
         res.end();
         return;
     }
 
-    // Создание заметки из данных формы
     if (req.method === 'POST' && req.url === '/notes') {
-        const buffers = []
-
-        for await (const chunk of req){
-            buffers.push(chunk)
+        try {
+            const buffers = [];
+            for await (const chunk of req) buffers.push(chunk);
+            const parsedData = JSON.parse(Buffer.concat(buffers).toString());
+            const result = await createNote(parsedData);
+            res.end(JSON.stringify(result));
+        } catch (error) {
+            const invalidJson = error instanceof SyntaxError;
+            if (!invalidJson) console.error(error);
+            res.writeHead(invalidJson ? 400 : 500, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ status: false, error: invalidJson ? 'Invalid JSON' : 'Internal Server Error' }));
         }
-
-        const rawBody = Buffer.concat(buffers).toString()
-        const parsedData = JSON.parse(rawBody)
-        const result = await createNote(parsedData)
-        res.end(JSON.stringify(result))
-        return
+        return;
     }
 
-    // Выдача списка заметок с поиском
     const url = new URL(req.url, 'http://localhost');
     if (req.method === 'GET' && url.pathname === '/notes') {
         try {
@@ -74,12 +78,10 @@ const server = createServer(async (req, res) => {
         return
     }
 
-    // Ответ для неизвестного маршрута
     res.writeHead(404, { 'Content-Type': 'application/json' })
     res.end(JSON.stringify({ error: 'Not Found' }))
 });
 
-// Запуск сервера
 server.listen(PORT, HOST, () => {
     console.log(`Listening on ${HOST}:${PORT}`);
 });
